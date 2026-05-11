@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero card">
+  <div>
+    <h1>Table {{ table }}</h1>
+    <p class="muted">Lightweight touchscreen ordering view.</p>
+  </div>
+  <div class="badge">Robot: {{ robot_state['state'] if robot_state else 'Unknown' }}</div>
+</section>
+
+<section class="grid two">
+  <div class="card">
+    <h2>Menu</h2>
+    <div id="menu-list">
+      {% for item in menu_items %}
+      <div class="menu-item">
+        <div>
+          <strong>{{ item['name'] }}</strong>
+          <div class="muted">{{ item['category'] }}</div>
+        </div>
+        <div class="menu-actions">
+          <span>Rs {{ '%.0f'|format(item['price']) }}</span>
+          <button onclick="addToCart({{ item['id'] }}, '{{ item['name'] }}', {{ item['price'] }})">Add</button>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Cart</h2>
+    <div id="cart-items"></div>
+    <div class="cart-total">Total: <strong id="cart-total">Rs 0</strong></div>
+    <button class="primary full" onclick="placeOrder({{ table }})">Place Order</button>
+    {% if latest_order %}
+    <div class="status-box">
+      <strong>Latest order:</strong> #{{ latest_order['id'] }}<br>
+      Status: {{ latest_order['status'] }}<br>
+      Payment: {{ latest_order['payment_status'] }}
+      {% if latest_order['status'] != 'DELIVERED' %}
+      <button class="full" onclick="markReceived({{ latest_order['id'] }})">Mark Received</button>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="grid two">
+  <div class="card">
+    <h1>Admin</h1>
+    <p>Robot state: <strong>{{ robot_state['state'] }}</strong></p>
+    <p>Obstacle blocked: <strong>{{ robot_state['obstacle_blocked'] }}</strong></p>
+    <p>Distance: <strong>{{ robot_state['last_distance_cm'] }}</strong></p>
+    <div class="row gap">
+      <button onclick="adminReset()">Reset</button>
+      <button class="danger" onclick="emergencyStop()">Emergency Stop</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Recent Tasks</h2>
+    {% for task in tasks %}
+    <div class="tiny-card">#{{ task['id'] }} · {{ task['task_type'] }} · {{ task['status'] }} · table={{ task['related_table'] }}</div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="grid two">
+  <div class="card">
+    <h2>Table Calls</h2>
+    {% for call in calls %}
+    <div class="tiny-card">Table {{ call['table_number'] }} · {{ call['status'] }} · {{ call['updated_at'] }}</div>
+    {% endfor %}
+  </div>
+  <div class="card">
+    <h2>Event Log</h2>
+    {% for log in logs %}
+    <div class="tiny-card">[{{ log['created_at'] }}] {{ log['event'] }} — {{ log['details'] }}</div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+app/robo_waiter.db
+logs/
+.DS_Store
+.vscode/
+.idea/

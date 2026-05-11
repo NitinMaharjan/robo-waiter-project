@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+  <h1>Billing</h1>
+  <div class="list">
+    {% for order in orders %}
+    <div class="order-card">
+      <div>
+        <strong>Order #{{ order['id'] }}</strong>
+        <div class="muted">Table {{ order['table_number'] }}</div>
+      </div>
+      <div class="row gap">
+        <span>Rs {{ '%.0f'|format(order['total_amount']) }}</span>
+        <span class="badge">{{ order['payment_status'] }}</span>
+        <button onclick="markPaid({{ order['id'] }})">Mark Paid</button>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

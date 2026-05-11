@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+  <h1>Kitchen</h1>
+  <p class="muted">Manage active orders and mark them ready or loaded.</p>
+  <div class="list">
+    {% for order in orders %}
+    <div class="order-card">
+      <div>
+        <strong>Order #{{ order['id'] }}</strong>
+        <div class="muted">Table {{ order['table_number'] }} · {{ order['created_at'] }}</div>
+      </div>
+      <div class="row gap">
+        <span class="badge">{{ order['status'] }}</span>
+        <button onclick="updateOrderStatus({{ order['id'] }}, 'PREPARING')">Preparing</button>
+        <button onclick="updateOrderStatus({{ order['id'] }}, 'READY')">Ready</button>
+        <button onclick="updateOrderStatus({{ order['id'] }}, 'LOADED')">Loaded</button>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
